@@ -1,0 +1,332 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: var(--color-background);
+}
+
+.header {
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--color-border);
+    padding: 10px 20px 0;
+    background: var(--color-background);
+    z-index: 10;
+}
+
+.topBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    height: 40px;
+}
+
+.leftNav {
+    width: 200px;
+    /* Balance with actions */
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 200px;
+    justify-content: flex-end;
+}
+
+.miniSaveBtn {
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.miniSaveBtn:hover:not(:disabled) {
+    background: var(--color-border);
+    border-color: var(--color-muted);
+}
+
+.miniSaveBtn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.dangerBtn {
+    background: var(--color-background);
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger);
+}
+
+.dangerBtn:hover {
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.successText {
+    color: var(--color-success);
+}
+
+.backLink {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--color-muted);
+}
+
+.backLink:hover {
+    color: var(--color-foreground);
+}
+
+.status {
+    font-size: 13px;
+}
+
+.saving {
+    color: var(--color-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.draft {
+    color: var(--color-warning);
+}
+
+.saved {
+    color: var(--color-success);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.canvas {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 100px;
+    /* Bottom padding for footer */
+}
+
+.stepContainer {
+    width: 100%;
+    max-width: 800px;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stepTitle {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.fieldGroup {
+    margin-bottom: 30px;
+}
+
+.fieldGroup label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.titleInput {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-foreground);
+    outline: none;
+    resize: none;
+    line-height: 1.1;
+    overflow: hidden;
+}
+
+.titleInput::placeholder {
+    color: var(--color-muted);
+    opacity: 0.3;
+}
+
+.input {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-background-secondary);
+    color: var(--color-foreground);
+}
+
+.slugWrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--color-background-secondary);
+    color: var(--color-muted);
+}
+
+.badge.success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--color-success);
+}
+
+.badge.error {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--color-danger);
+}
+
+.hint {
+    font-size: 13px;
+    color: var(--color-muted);
+    margin-top: 8px;
+}
+
+/* Editor Wrapper (Step 2) */
+.editorWrapper {
+    width: 100%;
+    max-width: 900px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Review Card (Step 4) */
+.reviewCard {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.reviewCover {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.reviewTitle {
+    padding: 30px 30px 10px;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.reviewExcerpt {
+    padding: 0 30px 30px;
+    color: var(--color-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.reviewMeta {
+    padding: 20px 30px;
+    background: var(--color-background-secondary);
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: var(--color-muted);
+    border-top: 1px solid var(--color-border);
+}
+
+/* Footer Navigation */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--color-background);
+    border-top: 1px solid var(--color-border);
+    padding: 15px 0;
+    z-index: 100;
+}
+
+.footerInner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navBtn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.navBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.navBtn:hover:not(:disabled) {
+    background: var(--color-background-secondary);
+}
+
+.primaryBtn {
+    background: var(--color-foreground);
+    color: var(--color-background);
+    border-color: var(--color-foreground);
+}
+
+.primaryBtn:hover:not(:disabled) {
+    background: var(--color-accent);
+    color: white;
+}
+
+.publishBtn {
+    background: var(--color-success);
+    color: white;
+    border-color: var(--color-success);
+}
+
+.publishBtn:hover {
+    background: #059669;
+    /* Darker emerald */
+}
+
+.actionButtons {
+    display: flex;
+    gap: 10px;
+}

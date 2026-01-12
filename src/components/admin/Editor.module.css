@@ -1,0 +1,96 @@
+.editorWrapper {
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--color-surface);
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    background: var(--color-gallery);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.toolbar button {
+    padding: 6px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    color: var(--color-foreground);
+}
+
+.toolbar button:hover {
+    background: var(--color-accent);
+    color: #fff;
+    border-color: var(--color-accent);
+}
+
+.imageUploadLabel {
+    padding: 6px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    color: var(--color-foreground);
+}
+
+.imageUploadLabel:hover {
+    background: var(--color-accent);
+    color: #fff;
+    border-color: var(--color-accent);
+}
+
+.editorContent {
+    padding: 20px;
+    min-height: 400px;
+}
+
+.editorContent :global(.ProseMirror) {
+    outline: none;
+    min-height: 400px;
+}
+
+.editorContent :global(.ProseMirror p) {
+    margin: 0 0 1em;
+}
+
+.editorContent :global(.ProseMirror h1),
+.editorContent :global(.ProseMirror h2),
+.editorContent :global(.ProseMirror h3) {
+    margin: 1.5em 0 0.5em;
+}
+
+.editorContent :global(.ProseMirror ul),
+.editorContent :global(.ProseMirror ol) {
+    padding-left: 2em;
+}
+
+.editorContent :global(.ProseMirror code) {
+    background: var(--color-gallery);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.editorContent :global(.ProseMirror pre) {
+    background: #2d2d2d;
+    color: #f8f8f2;
+    padding: 1em;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.editorContent :global(.ProseMirror img) {
+    max-width: 100%;
+    border-radius: 12px;
+    margin: 1em 0;
+}

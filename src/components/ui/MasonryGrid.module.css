@@ -1,0 +1,17 @@
+.grid {
+    display: flex;
+    gap: var(--spacing-unit);
+    width: 100%;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-unit);
+    flex: 1;
+}
+
+.item {
+    break-inside: avoid;
+    margin-bottom: var(--spacing-unit);
+}

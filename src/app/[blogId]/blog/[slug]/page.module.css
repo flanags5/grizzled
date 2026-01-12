@@ -1,0 +1,419 @@
+.article {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 140px 20px 80px;
+    transition: max-width 0.3s ease;
+}
+
+.articleWide {
+    max-width: 1330px;
+    /* 3 cols @ 400px + 2 gaps @ 4rem (64px) = 1328px */
+}
+
+.articleMedium {
+    max-width: 1070px;
+    /* 2 cols @ 500px + 1 gap @ 4rem (64px) = 1064px */
+}
+
+.header {
+    margin-bottom: 40px;
+    /* Reduced from 80px */
+    text-align: center;
+}
+
+.meta {
+    font-family: var(--font-sans);
+    color: var(--color-accent);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.divider {
+    color: var(--color-muted);
+}
+
+.readingTime {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.tags {
+    color: var(--color-muted);
+}
+
+.title {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    line-height: 1.1;
+    margin: 0 0 30px 0;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.coverImageContainer {
+    width: 100%;
+    margin-bottom: 80px;
+    border-radius: 0;
+}
+
+.coverImage {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.content {
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: var(--color-foreground);
+}
+
+/* First paragraph - drop cap effect */
+/* First paragraph - drop cap effect */
+.content>p:first-of-type::first-letter {
+    font-family: var(--font-display);
+    font-size: 5.5rem;
+    font-weight: 700;
+    line-height: 0.8;
+    float: left;
+    margin: 0.1rem 0.75rem 0 0;
+    padding-top: 0.1rem;
+    color: var(--color-primary);
+    initial-letter: 3 2;
+    /* Modern support: 3 lines tall */
+    -webkit-initial-letter: 3 2;
+}
+
+
+/* Column Layouts - Replaced by Paged Layout Definitions below */
+
+
+/* Markdown Styles */
+.mdH1 {
+    font-family: var(--font-display);
+    font-size: 2.75rem;
+    margin-top: 80px;
+    margin-bottom: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.mdH2 {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    margin-top: 60px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+.mdP {
+    margin-bottom: 30px;
+}
+
+.mdUl,
+.mdOl {
+    margin-bottom: 30px;
+    padding-left: 30px;
+}
+
+.mdLi {
+    margin-bottom: 0;
+    line-height: 1.8;
+}
+
+/* Remove margins from nested paragraphs in lists */
+.mdLi p {
+    margin: 0;
+}
+
+.mdBlockquote {
+    border-left: 4px solid var(--color-primary);
+    padding-left: 30px;
+    margin: 50px 0;
+    font-style: italic;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+    position: relative;
+}
+
+.mdBlockquote::before {
+    content: '"';
+    font-family: var(--font-display);
+    font-size: 6rem;
+    position: absolute;
+    left: -10px;
+    top: -30px;
+    color: var(--color-primary);
+    opacity: 0.2;
+}
+
+.mdImg {
+    max-width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Paged Layout Styles */
+/* Vertical Page Stack Styles */
+.verticalStack {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    /* Space between pages */
+    align-items: center;
+    padding-bottom: 80px;
+    width: 100%;
+    padding-top: 0;
+    /* Reduced from 20px */
+    position: relative;
+    /* CRITICAL: Establishes containing block for measureContainer */
+}
+
+.pageCard {
+    width: 100%;
+    height: 85vh;
+    /* REMOVED: max-height and min-height that caused measurement/rendering mismatch */
+    box-sizing: border-box;
+    background-color: var(--color-background);
+    box-shadow: none;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--color-border);
+    border-radius: 24px;
+    padding: 60px 50px;
+    margin-bottom: 20px;
+}
+
+.pagedContentInner {
+    height: 100%;
+    width: 100%;
+    /* No transition needed for vertical stack as we render fixed offsets */
+}
+
+/* Measurement container: MUST match pageCard exactly */
+.measureContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--measure-height, 85vh);
+    /* V9 Fix: Controlled via JS/CSS variable for robust safety margin */
+    padding: 60px 50px;
+    box-sizing: border-box;
+    visibility: hidden;
+    z-index: -1;
+    overflow: auto;
+}
+
+/* Ensure consistent border/shadow on all sides (top/bottom included) */
+/* Removed duplicate .pageCard block */
+
+/* Updated Column Layouts for Pagination */
+.columnLayout2 {
+    column-count: 2;
+    column-gap: 4rem;
+    column-fill: auto;
+    height: 100%;
+    width: 100%;
+}
+
+.columnLayout3 {
+    column-count: 3;
+    column-gap: 4rem;
+    column-fill: auto;
+    height: 100%;
+    width: 100%;
+}
+
+
+/* Ensure images match page size */
+.columnLayout2 img,
+.columnLayout3 img {
+    /* V9 Fix: Aggressive clamping to 45vh per user authorization */
+    /* This ensures images are "lighter" and fit easily in columns */
+    max-height: 45vh;
+    width: auto;
+    /* Ensure aspect ratio is preserved */
+    object-fit: contain;
+
+    /* Removed complex calculations that were causing issues */
+    /* min-height removed to allow small images if natural size is small */
+    /* But we can keep a small safety min to prevent 0px bugs */
+    min-height: 100px;
+
+    /* Ensure images don't overflow horizontally */
+    max-width: 100%;
+
+    display: block;
+    margin: 1rem auto;
+    break-inside: avoid;
+    break-after: avoid;
+    /* Prevent splitting */
+    page-break-inside: avoid;
+    transform: translateZ(0);
+    /* Force hardware accel to help rendering */
+    will-change: transform;
+}
+
+/* Video and iframe constraints */
+.columnLayout2 video,
+.columnLayout3 video,
+.columnLayout2 iframe,
+.columnLayout3 iframe,
+.columnLayout2 :global(.video-embed),
+.columnLayout3 :global(.video-embed) {
+    max-height: var(--safe-image-height, 55vh);
+    min-height: 200px;
+    height: auto;
+    width: auto;
+    max-width: 100%;
+    display: block;
+    margin: 0 auto 1.5rem auto;
+    break-inside: avoid;
+    break-after: avoid;
+    page-break-inside: avoid;
+    transform: translateZ(0);
+}
+
+/* Ensure headings break nicely */
+.columnLayout2 h2,
+.columnLayout3 h2,
+.columnLayout2 h3,
+.columnLayout3 h3,
+.columnLayout2 h4,
+.columnLayout3 h4 {
+    break-after: avoid;
+    break-inside: avoid;
+    page-break-inside: avoid;
+
+    /* Ensure no huge gaps if pushed to next column, though margin-top remains */
+}
+
+/* Prevent orphans/widows on text to keep chunks together */
+.columnLayout2 p,
+.columnLayout3 p {
+    orphans: 3;
+    widows: 3;
+}
+
+@media (max-width: 1024px) {
+    .columnLayout3 {
+        column-count: 2;
+    }
+}
+
+
+.mdVideo,
+.mdAudio,
+:global(.video-embed) {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 40px auto;
+    display: block;
+    border-radius: 20px !important;
+    overflow: hidden;
+    clip-path: inset(0 round 20px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.content :global(div[data-youtube-video]),
+.content :global(.vimeo-wrapper) {
+    width: 100%;
+    margin: 50px 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.content :global(div[data-youtube-video] iframe),
+.content :global(.vimeo-wrapper iframe) {
+    width: 100%;
+    border-radius: 20px;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .article {
+        padding: 100px 20px 60px;
+    }
+
+    .header {
+        margin-bottom: 50px;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .coverImageContainer {
+        margin-bottom: 50px;
+    }
+
+    .content {
+        font-size: 1.125rem;
+    }
+
+    .mdH1 {
+        font-size: 2rem;
+        margin-top: 50px;
+    }
+
+    .mdH2 {
+        font-size: 1.75rem;
+        margin-top: 40px;
+    }
+
+    .mdBlockquote {
+        font-size: 1.25rem;
+        padding-left: 20px;
+    }
+}
+
+/* Interactive Components */
+:global(.interactive-component) {
+    margin: 50px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+:global(.component-title) {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+    color: var(--color-foreground);
+    text-align: center;
+}
+
+.byline {
+    margin-top: 10px;
+    font-family: var(--font-serif, serif);
+    /* Use serif if available for New Yorker vibe */
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--color-foreground);
+    text-align: center;
+}
+
+.bylineText {
+    display: inline-block;
+    border-bottom: 1px solid transparent;
+    /* Potential for hover effect */
+}

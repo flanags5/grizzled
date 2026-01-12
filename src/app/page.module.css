@@ -1,0 +1,157 @@
+/* ========================================
+   LANDING PAGE - Split-Screen Aesthetic
+   ======================================== */
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    background-color: var(--color-background);
+}
+
+/* Left Panel - Inspiration */
+.leftPanel {
+    background: var(--color-foreground);
+    color: var(--color-background);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Right Panel - Hero Content */
+.rightPanel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg);
+}
+
+.contentContainer {
+    width: 100%;
+    max-width: 600px;
+}
+
+.hero {
+    text-align: left;
+    margin-bottom: 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--color-surface);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-lg);
+    text-transform: uppercase;
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: var(--text-5xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-md);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-foreground);
+}
+
+.description {
+    font-size: var(--text-xl);
+    color: var(--color-muted);
+    margin-bottom: var(--space-2xl);
+    line-height: 1.6;
+    font-weight: var(--font-weight-normal);
+}
+
+.actions {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.button {
+    padding: 16px 32px;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    transition: all var(--transition-base);
+    font-size: var(--text-base);
+    cursor: pointer;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.buttonPrimary {
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+    border-color: var(--color-foreground);
+}
+
+.buttonPrimary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.buttonSecondary {
+    background-color: transparent;
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+}
+
+.buttonSecondary:hover {
+    background-color: var(--color-surface);
+    border-color: var(--color-foreground);
+}
+
+.buttonGhost {
+    background-color: transparent;
+    color: var(--color-muted);
+    border-color: transparent;
+}
+
+.buttonGhost:hover {
+    color: var(--color-foreground);
+    background-color: var(--color-surface);
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .leftPanel {
+        display: none;
+    }
+
+    .rightPanel {
+        padding: var(--space-xl) var(--space-md);
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .title {
+        font-size: var(--text-4xl);
+    }
+
+    .actions {
+        justify-content: center;
+    }
+
+    .button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,32 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    width: 100%;
+}
+
+.featuredItem {
+    grid-column: span 2;
+}
+
+/* Responsive: Collapse to 2 cols then 1 col */
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featuredItem {
+        grid-column: span 2;
+        /* Full width on tablet */
+    }
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featuredItem {
+        grid-column: span 1;
+    }
+}

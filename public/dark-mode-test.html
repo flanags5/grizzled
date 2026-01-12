@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mode Test</title>
+    <style>
+        body {
+            font-family: system-ui;
+            padding: 40px;
+            background: var(--bg);
+            color: var(--fg);
+            transition: all 0.3s;
+        }
+        
+        :root {
+            --bg: #FAFAF9;
+            --fg: #1A1A1A;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0F0F0F;
+                --fg: #FAFAFA;
+            }
+        }
+        
+        .info {
+            background: rgba(128, 128, 128, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Dark Mode Detection Test</h1>
+    
+    <div class="info">
+        <h2>Browser Detection:</h2>
+        <p><strong>prefers-color-scheme: dark</strong> = <span id="darkMode"></span></p>
+        <p><strong>User Agent:</strong> <span id="userAgent"></span></p>
+        <p><strong>Current Background:</strong> <span id="bgColor"></span></p>
+        <p><strong>CSS Variable --bg:</strong> <span id="cssVar"></span></p>
+    </div>
+    
+    <div>
+        <h2>Manual Test:</h2>
+        <button onclick="testDark()">Force Dark Mode CSS</button>
+        <button onclick="testLight()">Force Light Mode CSS</button>
+        <button onclick="testReset()">Reset to System</button>
+    </div>
+    
+    <script>
+        function updateInfo() {
+            const darkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.getElementById('darkMode').textContent = darkMode ? 'TRUE ✅' : 'FALSE ❌';
+            document.getElementById('userAgent').textContent = navigator.userAgent;
+            document.getElementById('bgColor').textContent = getComputedStyle(document.body).backgroundColor;
+            document.getElementById('cssVar').textContent = getComputedStyle(document.documentElement).getPropertyValue('--bg');
+        }
+        
+        function testDark() {
+            document.documentElement.style.setProperty('--bg', '#0F0F0F');
+            document.documentElement.style.setProperty('--fg', '#FAFAFA');
+            updateInfo();
+        }
+        
+        function testLight() {
+            document.documentElement.style.setProperty('--bg', '#FAFAF9');
+            document.documentElement.style.setProperty('--fg', '#1A1A1A');
+            updateInfo();
+        }
+        
+        function testReset() {
+            document.documentElement.style.removeProperty('--bg');
+            document.documentElement.style.removeProperty('--fg');
+            updateInfo();
+        }
+        
+        updateInfo();
+        
+        // Listen for changes
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateInfo);
+    </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+/* ========================================
+   GALLERY PAGE - Split-Screen Layout
+   ======================================== */
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    background-color: var(--color-background);
+}
+
+/* Left Panel - Inspiration */
+.leftPanel {
+    background: var(--color-foreground);
+    color: var(--color-background);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+}
+
+/* Right Panel - Gallery Grid */
+.rightPanel {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-xl);
+    overflow-y: auto;
+}
+
+.header {
+    margin-bottom: var(--space-xl);
+    max-width: 800px;
+}
+
+.backLink {
+    display: inline-block;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-lg);
+    transition: color var(--transition-base);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+}
+
+.backLink:hover {
+    color: var(--color-foreground);
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-sm);
+    color: var(--color-foreground);
+    font-weight: var(--font-weight-bold);
+}
+
+.subtitle {
+    color: var(--color-muted);
+    font-size: var(--text-lg);
+    line-height: 1.6;
+}
+
+/* Grid Layout */
+.galleryGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-lg);
+    width: 100%;
+}
+
+/* Gallery Card */
+.card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--color-border);
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.thumbnailWrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--color-surface-hover);
+    position: relative;
+    overflow: hidden;
+}
+
+.thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.card:hover .thumbnail {
+    transform: scale(1.05);
+}
+
+.cardContent {
+    padding: var(--space-lg);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.cardTitle {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-xs);
+    color: var(--color-foreground);
+}
+
+.cardDescription {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: var(--space-md);
+}
+
+.cardFooter {
+    margin-top: auto;
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    color: var(--color-primary);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.arrow {
+    margin-left: var(--space-xs);
+    transition: transform var(--transition-base);
+}
+
+.card:hover .arrow {
+    transform: translateX(4px);
+}
+
+/* Empty State */
+.loading,
+.emptyState {
+    padding: var(--space-xl);
+    text-align: center;
+    color: var(--color-muted);
+    grid-column: 1 / -1;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .leftPanel {
+        display: none;
+    }
+
+    .rightPanel {
+        padding: var(--space-md);
+    }
+
+    .header {
+        text-align: center;
+        margin: 0 auto var(--space-xl);
+    }
+
+    .backLink {
+        display: block;
+        margin-bottom: var(--space-md);
+    }
+}

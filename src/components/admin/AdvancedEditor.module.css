@@ -1,0 +1,298 @@
+.editorContainer {
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--color-surface);
+}
+
+/* Mode Switcher */
+.modeSwitcher {
+    display: flex;
+    gap: 0;
+    background: var(--color-gallery);
+    padding: 12px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.modeBtn {
+    flex: 1;
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    color: var(--color-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 12px;
+}
+
+.modeBtn:hover {
+    background: rgba(0, 212, 255, 0.1);
+    color: #00D4FF;
+}
+
+.modeBtn.active {
+    background: #00D4FF;
+    color: #fff;
+}
+
+/* Rich Text Editor */
+.richEditor {
+    display: flex;
+    flex-direction: column;
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    background: var(--color-gallery);
+    border-bottom: 1px solid var(--color-border);
+    flex-wrap: wrap;
+}
+
+.toolGroup {
+    display: flex;
+    gap: 4px;
+    padding: 0 8px;
+    border-right: 1px solid var(--color-border);
+}
+
+.toolGroup:last-child {
+    border-right: none;
+}
+
+.toolbar button,
+.imageUploadLabel {
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-foreground);
+}
+
+.toolbar button:hover,
+.imageUploadLabel:hover {
+    background: #00D4FF;
+    color: #fff;
+    border-color: #00D4FF;
+    transform: translateY(-1px);
+}
+
+.imageUploadLabel {
+    cursor: pointer;
+}
+
+.editorContent {
+    padding: 20px;
+    min-height: 500px;
+    max-height: 700px;
+    overflow-y: auto;
+}
+
+/* TipTap Styles */
+.editorContent :global(.ProseMirror) {
+    outline: none;
+    min-height: 500px;
+}
+
+.editorContent :global(.ProseMirror p.is-editor-empty:first-child::before) {
+    content: attr(data-placeholder);
+    color: #aaa;
+    pointer-events: none;
+    height: 0;
+    float: left;
+}
+
+.editorContent :global(.ProseMirror p) {
+    margin: 0 0 1em;
+}
+
+.editorContent :global(.ProseMirror h1) {
+    font-size: 2em;
+    margin: 1.5em 0 0.5em;
+    font-weight: 700;
+}
+
+.editorContent :global(.ProseMirror h2) {
+    font-size: 1.5em;
+    margin: 1.3em 0 0.5em;
+    font-weight: 700;
+}
+
+.editorContent :global(.ProseMirror h3) {
+    font-size: 1.25em;
+    margin: 1.2em 0 0.5em;
+    font-weight: 600;
+}
+
+.editorContent :global(.ProseMirror ul),
+.editorContent :global(.ProseMirror ol) {
+    padding-left: 2em;
+    margin: 1em 0;
+}
+
+.editorContent :global(.ProseMirror ul[data-type="taskList"]) {
+    list-style: none;
+    padding-left: 0;
+}
+
+.editorContent :global(.ProseMirror ul[data-type="taskList"] li) {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.editorContent :global(.ProseMirror ul[data-type="taskList"] input) {
+    margin-top: 4px;
+}
+
+.editorContent :global(.ProseMirror code) {
+    background: #f5f5f5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.editorContent :global(.ProseMirror pre) {
+    background: #2d2d2d;
+    color: #f8f8f2;
+    padding: 1em;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin: 1em 0;
+}
+
+.editorContent :global(.ProseMirror pre code) {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+}
+
+.editorContent :global(.ProseMirror blockquote) {
+    border-left: 4px solid #00D4FF;
+    padding-left: 1em;
+    margin: 1em 0;
+    color: var(--color-muted);
+    font-style: italic;
+}
+
+.editorContent :global(.ProseMirror hr) {
+    border: none;
+    border-top: 2px solid var(--color-border);
+    margin: 2em 0;
+}
+
+.editorContent :global(.ProseMirror img),
+.editorContent :global(.ProseMirror video),
+.editorContent :global(.ProseMirror audio),
+.editorContent :global(.ProseMirror iframe) {
+    max-width: 100%;
+    border-radius: 12px;
+    margin: 1em 0;
+}
+
+.editorContent :global(.ProseMirror div[data-youtube-video]),
+.editorContent :global(.ProseMirror .vimeo-wrapper) {
+    max-width: 100%;
+    margin: 1em 0;
+    border-radius: 12px;
+    overflow: hidden;
+    /* Ensure rounded corners clip iframe */
+}
+
+.editorContent :global(.ProseMirror .vimeo-wrapper iframe),
+.editorContent :global(.ProseMirror div[data-youtube-video] iframe) {
+    border-radius: 12px !important;
+    display: block;
+    overflow: hidden;
+}
+
+/* Selection Styling */
+.editorContent :global(.ProseMirror .ProseMirror-selectednode img),
+.editorContent :global(.ProseMirror .ProseMirror-selectednode video),
+.editorContent :global(.ProseMirror .ProseMirror-selectednode audio),
+.editorContent :global(.ProseMirror .ProseMirror-selectednode iframe),
+.editorContent :global(.ProseMirror .ProseMirror-selectednode div[data-youtube-video]),
+.editorContent :global(.ProseMirror .ProseMirror-selectednode .vimeo-wrapper) {
+    outline: 2px solid #00D4FF;
+    outline-offset: 2px;
+    border-radius: 12px;
+}
+
+/* Markdown Editor */
+.markdownEditor {
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+}
+
+.markdownTextarea {
+    width: 100%;
+    min-height: 500px;
+    max-height: 700px;
+    padding: 20px;
+    border: none;
+    resize: none;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    line-height: 1.6;
+    background: transparent;
+    color: var(--color-foreground);
+    outline: none;
+}
+
+/* Preview Mode */
+.previewPane {
+    min-height: 500px;
+    max-height: 700px;
+    padding: 20px;
+    overflow-y: auto;
+    background: transparent;
+    color: var(--color-foreground);
+    line-height: 1.6;
+}
+
+.previewPane :global(p) {
+    margin-bottom: 1em;
+}
+
+.previewPane :global(h1) {
+    font-size: 2em;
+    margin: 1.5em 0 0.5em;
+    font-weight: 700;
+}
+
+.previewPane :global(h2) {
+    font-size: 1.5em;
+    margin: 1.3em 0 0.5em;
+    font-weight: 700;
+}
+
+.previewPane :global(h3) {
+    font-size: 1.25em;
+    margin: 1.2em 0 0.5em;
+    font-weight: 600;
+}
+
+.previewPane :global(ul),
+.previewPane :global(ol) {
+    padding-left: 2em;
+    margin: 1em 0;
+}
+
+.previewPane :global(img),
+.previewPane :global(video) {
+    max-width: 100%;
+    border-radius: 12px;
+    margin: 1em 0;
+}

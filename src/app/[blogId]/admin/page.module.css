@@ -1,0 +1,90 @@
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 40px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 20px;
+}
+
+.title {
+    font-size: 3rem;
+    margin: 0;
+}
+
+.createButton {
+    background: var(--color-accent);
+    color: white;
+    padding: 12px 24px;
+    font-family: var(--font-display);
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background 0.2s;
+}
+
+.createButton:hover {
+    background: var(--color-accent-hover);
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-surface);
+    padding: 20px;
+    border: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.item:hover {
+    border-color: var(--color-border);
+}
+
+.postTitle {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.status {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    text-transform: uppercase;
+}
+
+.actions {
+    display: flex;
+    gap: 20px;
+}
+
+.actionLink {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.actionLink:hover {
+    text-decoration: underline;
+}
+
+.loading,
+.empty {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--color-muted);
+    text-align: center;
+    margin-top: 40px;
+}

@@ -1,0 +1,35 @@
+.footer {
+    width: 100%;
+    padding: var(--space-xl) 0;
+    margin-top: var(--space-2xl);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-background);
+}
+
+.container {
+    max-width: var(--width-content);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+    text-align: center;
+}
+
+.watermark {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    opacity: 0.6;
+    font-weight: var(--font-weight-normal);
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+
+.link {
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: all var(--transition-base);
+    font-weight: var(--font-weight-medium);
+}
+
+.link:hover {
+    color: var(--color-foreground);
+    opacity: 1;
+}

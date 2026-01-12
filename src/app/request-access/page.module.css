@@ -1,0 +1,185 @@
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    background-color: var(--color-background);
+}
+
+/* Left Panel - Inspiration */
+.leftPanel {
+    background: var(--color-foreground);
+    color: var(--color-background);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Right Panel - Form */
+.rightPanel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg);
+    overflow-y: auto;
+}
+
+.contentContainer {
+    width: 100%;
+    max-width: 600px;
+}
+
+.formCard,
+.successCard {
+    width: 100%;
+    /* Removed card styling for cleaner look in split view, optional */
+    background: transparent;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.formTitle,
+.successTitle {
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-md);
+    color: var(--color-foreground);
+}
+
+.formDescription,
+.successText {
+    color: var(--color-muted);
+    line-height: 1.6;
+    margin-bottom: var(--space-xl);
+    font-size: var(--text-lg);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+.input,
+.textarea {
+    padding: 12px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    font-family: var(--font-body);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    transition: all var(--transition-base);
+}
+
+.input:focus,
+.textarea:focus {
+    border-color: var(--color-foreground);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+.textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.hint {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    margin-top: var(--space-xs);
+}
+
+.error {
+    padding: var(--space-md);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: var(--radius-md);
+    color: #dc2626;
+    font-size: var(--text-sm);
+}
+
+.actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: flex-end;
+    margin-top: var(--space-md);
+    align-items: center;
+}
+
+.cancelButton,
+.backButton {
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    transition: all var(--transition-base);
+    background: transparent;
+    color: var(--color-muted);
+    display: inline-block;
+}
+
+.cancelButton:hover,
+.backButton:hover {
+    color: var(--color-foreground);
+}
+
+.submitButton {
+    padding: 12px 32px;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
+    background: var(--color-foreground);
+    color: var(--color-background);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.submitButton:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.submitButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.successCard {
+    text-align: center;
+}
+
+.backButton {
+    margin-top: var(--space-xl);
+    border: 1px solid var(--color-border);
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .leftPanel {
+        display: none;
+    }
+
+    .rightPanel {
+        padding: var(--space-xl) var(--space-md);
+    }
+}

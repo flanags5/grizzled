@@ -1,0 +1,81 @@
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0;
+    width: 100%;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    color: var(--color-muted);
+    transition: all 0.2s ease;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.step:hover:not(.disabled) {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.step.disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.step.active {
+    color: var(--color-foreground);
+    font-weight: 600;
+}
+
+.step.completed {
+    color: var(--color-foreground);
+}
+
+.circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-background-secondary);
+    border: 2px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.step.active .circle {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: white;
+}
+
+.step.completed .circle {
+    background: var(--color-success);
+    border-color: var(--color-success);
+    color: white;
+}
+
+.label {
+    font-size: 14px;
+}
+
+.line {
+    width: 40px;
+    height: 2px;
+    background: var(--color-border);
+    margin-left: 10px;
+}
+
+.step.completed .line {
+    background: var(--color-success);
+}

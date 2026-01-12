@@ -1,0 +1,65 @@
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg);
+    background: var(--color-background);
+}
+
+.card {
+    max-width: 500px;
+    width: 100%;
+    padding: var(--space-2xl);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--space-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    background: #10b981;
+    color: white;
+    border-radius: 50%;
+}
+
+.icon.error {
+    background: #ef4444;
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    margin: 0 0 var(--space-md) 0;
+    color: var(--color-foreground);
+}
+
+.message {
+    font-size: var(--text-base);
+    color: var(--color-muted);
+    line-height: 1.6;
+    margin: 0 0 var(--space-xl) 0;
+}
+
+.button {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-xl);
+    background: var(--color-primary);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-medium);
+    transition: all var(--transition-fast);
+}
+
+.button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}

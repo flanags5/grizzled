@@ -1,0 +1,17 @@
+.progressIndicator {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    letter-spacing: 0.05em;
+    z-index: 101;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.progressIndicator:hover {
+    opacity: 1;
+}

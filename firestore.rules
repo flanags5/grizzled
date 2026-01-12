@@ -1,0 +1,108 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Blogs collection
+    match /blogs/{blogId} {
+      // Anyone can read blog metadata (for public blog viewing)
+      allow read: if true;
+      
+      // Only authenticated users can create blogs
+      allow create: if request.auth != null && request.resource.data.ownerId == request.auth.uid;
+      
+      // Only blog owner can update or delete
+      allow update, delete: if request.auth != null && resource.data.ownerId == request.auth.uid;
+      
+      // Blog posts subcollection
+      match /posts/{postId} {
+        // Allow read if post is published OR if user is the blog owner
+        allow read: if resource.data.published == true || 
+                      (request.auth != null && get(/databases/$(database)/documents/blogs/$(blogId)).data.ownerId == request.auth.uid);
+        
+        // Only blog owner can create, update, or delete posts
+        allow create, update, delete: if request.auth != null && 
+                                        get(/databases/$(database)/documents/blogs/$(blogId)).data.ownerId == request.auth.uid;
+      }
+    }
+    
+    // Domains collection
+    match /domains/{domain} {
+      // Anyone can read domain mappings (needed for middleware resolution)
+      allow read: if true;
+      // Only blog owners can create/update domains for their blogs
+      allow create, update: if request.auth != null && 
+        get(/databases/$(database)/documents/blogs/$(request.resource.data.blogId)).data.ownerId == request.auth.uid;
+      // Only blog owners can delete domains (use resource.data for existing document)
+      allow delete: if request.auth != null && 
+        get(/databases/$(database)/documents/blogs/$(resource.data.blogId)).data.ownerId == request.auth.uid;
+    }
+
+    // Allowed emails collection
+    match /allowed_emails/{email} {
+      // Authenticated users can read to check their own status
+      allow read: if request.auth != null;
+      // Only admin can write (enforced by backend or manual console for now)
+      allow write: if false; 
+    }
+
+    // Analytics events collection
+    match /analytics_events/{eventId} {
+      // Anyone can create analytics events (for tracking page views)
+      allow create: if true;
+      // Authenticated users can read analytics events (client filters by blogId)
+      // Note: This allows reading all events, but the client-side query filters by blogId
+      // For better security, consider using a subcollection under blogs/{blogId}/analytics_events
+      allow read: if request.auth != null;
+      // No updates or deletes allowed
+      allow update, delete: if false;
+    }
+
+    //Access requests collection
+    match /access_requests/{requestId} {
+      // Anyone can create access requests (public form)
+      allow create: if true;
+      // Users can only read their own requests
+      allow read: if request.auth != null && request.auth.token.email == resource.data.email;
+      // Only allow updates if authenticated and it's their request
+      allow update: if request.auth != null && request.auth.token.email == resource.data.email;
+      // No one can delete requests
+      allow delete: if false;
+    }
+
+    // Newsletter subscribers - scoped under blogs
+    match /blogs/{blogId}/subscribers/{subscriberId} {
+      // Only blog owner can read subscriber list
+      allow read: if request.auth != null && 
+        get(/databases/$(database)/documents/blogs/$(blogId)).data.ownerId == request.auth.uid;
+      
+      // Anyone can create subscription (public form)
+      allow create: if true;
+      
+      // Only blog owner can update/delete
+      allow update, delete: if request.auth != null && 
+        get(/databases/$(database)/documents/blogs/$(blogId)).data.ownerId == request.auth.uid;
+    }
+
+    // Newsletters - scoped under blogs
+    match /blogs/{blogId}/newsletters/{newsletterId} {
+      // Only blog owner can read/write
+      allow read, write: if request.auth != null && 
+        get(/databases/$(database)/documents/blogs/$(blogId)).data.ownerId == request.auth.uid;
+    }
+
+    // Email tracking - scoped under blogs
+    match /blogs/{blogId}/email_tracking/{trackingId} {
+      // Only blog owner can read
+      allow read: if request.auth != null && 
+        get(/databases/$(database)/documents/blogs/$(blogId)).data.ownerId == request.auth.uid;
+      
+      // API can write (server-side via Admin SDK)
+      allow write: if false;
+    }
+
+    // Deny all other access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

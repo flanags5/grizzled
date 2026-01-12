@@ -1,0 +1,102 @@
+/* ========================================
+   CONDITIONAL VISUAL EFFECTS
+   Applied based on admin settings
+   ======================================== */
+
+/* Card Hover Effects - Disabled */
+body.disable-card-hover .card:hover {
+    transform: none !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Image Zoom - Disabled */
+body.disable-image-zoom .card:hover .image {
+    transform: none !important;
+}
+
+/* Gradient Overlays - Disabled */
+body.disable-gradient-overlays .imageOverlay {
+    display: none !important;
+}
+
+/* Drop Caps - Disabled */
+body.disable-drop-caps .content>p:first-of-type::first-letter {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    float: none !important;
+    margin: 0 !important;
+    color: inherit !important;
+}
+
+/* Fluid Typography - Disabled */
+body.disable-fluid-typography .title {
+    font-size: 4rem !important;
+}
+
+@media (max-width: 768px) {
+    body.disable-fluid-typography .title {
+        font-size: 2.5rem !important;
+    }
+}
+
+/* Scroll Animations - Disabled */
+body.disable-scroll-animations .animate-in {
+    animation: none !important;
+}
+
+/* Page Transitions - Disabled */
+body.disable-page-transitions * {
+    transition-duration: 0s !important;
+}
+
+/* Enhanced Blockquotes - Disabled */
+body.disable-enhanced-blockquotes .mdBlockquote::before {
+    display: none !important;
+}
+
+body.disable-enhanced-blockquotes .mdBlockquote {
+    font-size: 1.2rem !important;
+    border-left-color: var(--color-accent) !important;
+}
+
+/* Image Hover Effects - Disabled */
+body.disable-image-hover .mdImg:hover {
+    transform: none !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Skeleton Screens - Disabled */
+body.disable-skeleton-screens .skeleton {
+    display: none !important;
+}
+
+/* ========================================
+   DYNAMIC CSS VARIABLES
+   Set by VisualEffectsProvider
+   ======================================== */
+
+/* Use custom properties for dynamic values */
+.card:hover {
+    transform: translateY(var(--card-lift, -8px));
+    box-shadow: var(--card-shadow-hover, 0 20px 40px rgba(0, 0, 0, 0.12));
+}
+
+.card:hover .image {
+    transform: scale(var(--image-zoom-scale, 1.08));
+}
+
+.content {
+    font-size: var(--reading-font-size, 1.25rem);
+}
+
+.animate-in {
+    animation-duration: var(--animation-duration, 0.4s);
+}
+
+/* Smooth transitions for all interactive elements */
+.card,
+.image,
+.button,
+.link {
+    transition-duration: var(--animation-duration, 0.4s);
+}

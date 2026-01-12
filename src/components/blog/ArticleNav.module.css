@@ -1,0 +1,142 @@
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: light-dark(rgba(255, 255, 255, 0.95), rgba(10, 10, 10, 0.95));
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+    transition: all 0.3s ease;
+}
+
+:global(.dark) .nav {
+    background: rgba(10, 10, 10, 0.95);
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.homeLink {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color 0.2s ease;
+}
+
+.homeLink:hover {
+    color: var(--color-accent);
+}
+
+.arrow {
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
+}
+
+.homeLink:hover .arrow {
+    transform: translateX(-4px);
+}
+
+.logoContainer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px 16px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+}
+
+@media (max-width: 768px) {
+    .logoContainer {
+        padding: 6px 12px;
+    }
+}
+
+.logoImage {
+    height: 28px;
+    width: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .logoImage {
+        height: 24px;
+    }
+}
+
+.pagination {
+    display: flex;
+    gap: 30px;
+}
+
+.navLink {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    transition: all 0.2s ease;
+}
+
+.navLink:first-child {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.label {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-muted);
+    margin-bottom: 4px;
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.navLink:hover .title {
+    color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .pagination {
+        gap: 15px;
+    }
+
+    .title {
+        max-width: 120px;
+        font-size: 0.8rem;
+    }
+
+    .label {
+        font-size: 0.7rem;
+    }
+}
